@@ -1,77 +1,755 @@
-<!doctype html>
-<html lang="zh-Hans">
+<!DOCTYPE html>
+<!--
+  QuietStudy 产品介绍页（中英双语单页）
+  参考 Mosolis 落地页结构；配色取自应用 Palette.swift。
+  部署：整个 landing/ 目录放到 pubsites/quietstudy/ 即可，assets/ 保持同级。
+  商店链接的 pt 为 App Analytics Provider ID；ct 随语言切换。
+-->
+<html lang="zh-Hans" data-lang="zh">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="QuietStudy 是一个安静的学习空间：自然场景、环境声与只记录真实学习时间的计时器。无需账号，完全离线。">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#17231d">
-  <title>QuietStudy · 安静的学习计时</title>
-  <link rel="stylesheet" href="./styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuietStudy 安静学习 · 只算真正学习的时间</title>
+<meta name="description" content="QuietStudy 是一个安静的学习空间：选一个自然场景开始，暂停不计时，结束即结算。没有连续打卡，没有积分，没有排行榜。免费试用 3 天，之后森林场景与计时继续免费，解锁其余场景为一次买断。">
+<meta name="theme-color" content="#0A0D0A">
+<meta property="og:title" content="QuietStudy 安静学习 · 只算真正学习的时间">
+<meta property="og:description" content="选一个自然场景开始，暂停不计时，结束即结算。没有打卡，没有积分，没有排行榜。">
+<meta property="og:image" content="./assets/icon.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="./assets/icon.png">
+<style>
+  :root {
+    --bg: #0A0D0A;
+    --panel: #10150F;
+    --line: #223026;
+    --ink: #EDE8DC;
+    --sub: #98A294;
+    --earth: #C6A87C;
+    --moss: #7E8F6E;
+    --serif: "Iowan Old Style", "Songti SC", "Noto Serif SC", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    --pad: clamp(20px, 5vw, 64px);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  img { display: block; max-width: 100%; height: auto; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .en { display: none; }
+  html[data-lang="en"] .zh { display: none; }
+  html[data-lang="en"] .en { display: block; }
+  html[data-lang="en"] span.en { display: inline; }
+  html[data-lang="en"] p.en { display: block; }
+
+  /* 顶栏 */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(10, 13, 10, 0.88);
+    backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 64px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .wordmark {
+    font-size: 18px;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+    margin-right: auto;
+  }
+
+  .lang {
+    appearance: none;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--sub);
+    font: inherit;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    padding: 8px 14px;
+    min-height: 40px;
+    cursor: pointer;
+    transition: color 240ms ease-out, border-color 240ms ease-out;
+  }
+
+  .lang:hover, .lang:focus-visible { color: var(--ink); border-color: var(--sub); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--earth);
+    color: #1B160D;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    transition: opacity 240ms ease-out;
+  }
+
+  .pill:hover, .pill:focus-visible { opacity: 0.86; }
+
+  .pill.ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-weight: 400;
+  }
+
+  .pill.ghost:hover { border-color: var(--sub); opacity: 1; }
+
+  /* 首屏 */
+  .hero {
+    padding: clamp(56px, 9vw, 112px) 0 clamp(40px, 6vw, 72px);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sub);
+    margin: 0 0 24px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--earth);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.4vw, 44px);
+    font-weight: 400;
+    line-height: 1.32;
+    letter-spacing: 0.01em;
+    margin: 0 0 24px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .lede {
+    font-size: clamp(16px, 1.6vw, 18px);
+    color: var(--sub);
+    max-width: 34em;
+    margin: 0 0 32px;
+  }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+
+  .meta { font-size: 13px; color: var(--sub); margin: 0; }
+
+  .phone {
+    justify-self: center;
+    width: min(280px, 78vw);
+    border: 1px solid var(--line);
+    border-radius: 34px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+
+  .phone img { width: 100%; height: auto; }
+
+  .icon-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .icon-row img {
+    width: 64px;
+    height: 64px;
+    border-radius: 15px;
+    border: 1px solid var(--line);
+  }
+
+  .icon-row .tagline {
+    font-size: 13px;
+    color: var(--sub);
+    letter-spacing: 0.04em;
+  }
+
+  /* 通用段落 */
+  section { border-top: 1px solid var(--line); }
+
+  .section {
+    padding-block: clamp(48px, 7vw, 88px);
+  }
+
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sub);
+    margin: 0 0 16px;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 400;
+    line-height: 1.32;
+    margin: 0 0 16px;
+  }
+
+  .section p { color: var(--sub); max-width: 38em; text-wrap: pretty; }
+
+  /* 三件事 */
+  .three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 40px;
+  }
+
+  .three article { background: var(--bg); padding: 28px; }
+
+  .three h3 {
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0 0 10px;
+  }
+
+  .three p { font-size: 15px; margin: 0; }
+
+  .num {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--earth);
+    letter-spacing: 0.1em;
+    margin-bottom: 18px;
+  }
+
+  /* 图片段 */
+  .split {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .split.reverse { grid-template-columns: 1.1fr 0.9fr; }
+
+  .shot {
+    justify-self: center;
+    width: min(300px, 78vw);
+    border: 1px solid var(--line);
+    border-radius: 34px;
+    overflow: hidden;
+  }
+
+  /* 场景 */
+  .scenes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 36px;
+  }
+
+  .scene {
+    background: var(--bg);
+    padding: 20px 18px;
+  }
+
+  .scene .idx {
+    font-family: var(--serif);
+    font-size: 12px;
+    color: var(--earth);
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .scene .name { font-size: 15px; }
+
+  .scene .en-name { display: block; font-size: 12px; color: var(--sub); margin-top: 2px; }
+
+  /* 图集 */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(16px, 3vw, 28px);
+    margin-top: 40px;
+  }
+
+  .gallery figure { margin: 0; }
+
+  .gallery figure img {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+  }
+
+  .gallery figcaption { font-size: 13px; color: var(--sub); margin-top: 12px; }
+
+  /* 价格 */
+  .price-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+    margin-top: 8px;
+  }
+
+  .price-box {
+    border: 1px solid var(--line);
+    padding: clamp(24px, 3vw, 36px);
+  }
+
+  .price-box .amount {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 46px);
+    line-height: 1.1;
+    margin: 8px 0 6px;
+  }
+
+  .price-box ul { list-style: none; padding: 0; margin: 20px 0 0; }
+
+  .price-box li {
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--sub);
+  }
+
+  .price-box li:first-child { border-top: 0; }
+
+  /* FAQ */
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 20px 0;
+  }
+
+  summary {
+    cursor: pointer;
+    font-size: 17px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 32px;
+    align-items: center;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::after {
+    content: "+";
+    color: var(--earth);
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  details[open] summary::after { content: "−"; }
+
+  details p { margin: 14px 0 0; font-size: 15px; }
+
+  /* 页脚 */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 48px 0 56px;
+    font-size: 13px;
+    color: var(--sub);
+  }
+
+  .foot-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 40px;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .foot-links { display: flex; flex-wrap: wrap; gap: 20px; }
+
+  .foot-links a { border-bottom: 1px solid transparent; transition: border-color 240ms ease-out; }
+
+  .foot-links a:hover, .foot-links a:focus-visible { border-color: var(--sub); }
+
+  .rule { color: var(--moss); }
+
+  /* 动效：仅 ease-out 淡入，无位移 */
+  .fade { animation: fade 900ms ease-out both; }
+  .fade.d1 { animation-delay: 120ms; }
+  .fade.d2 { animation-delay: 240ms; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .fade { animation: none; }
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid, .split, .split.reverse, .price-grid { grid-template-columns: 1fr; }
+    .split.reverse .shot { order: -1; }
+    .three { grid-template-columns: 1fr; }
+    .scenes { grid-template-columns: repeat(2, 1fr); }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .gallery figure:last-child { display: none; }
+  }
+
+  @media (max-width: 520px) {
+    .scenes { grid-template-columns: 1fr 1fr; }
+    .actions .pill { width: 100%; }
+    .nav .pill { display: none; }
+  }
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <p class="brand">QuietStudy</p>
-      <h1>安静的学习空间</h1>
-      <p class="meta">只记录你真正学习的时间</p>
-      <nav class="site-nav" aria-label="站点导航">
-        <a href="./support.html">使用支持 / Support</a>
-        <a href="./privacy.html">隐私政策 / Privacy</a>
-      </nav>
-    </header>
 
-    <p class="lead">选择一个自然场景，开始学习。每个场景由一张静态画面与一段可循环的环境声组成；暂停不计时，结束即结算。没有连续打卡，没有积分，也没有排行榜。首次打开可免费试用 3 天，之后一次买断解锁全部场景，没有订阅。</p>
+<header>
+  <nav class="nav" aria-label="主导航">
+    <a class="wordmark" href="#top">quietstudy</a>
+    <button class="lang" id="langToggle" type="button" aria-pressed="false" aria-label="切换语言 / Switch language">EN</button>
+    <a class="pill" href="https://apps.apple.com/app/id6840228892" target="_blank" rel="noopener">
+      <span class="zh">App Store 下载</span><span class="en">Download</span>
+    </a>
+  </nav>
+</header>
 
-    <h2>只做三件事</h2>
-    <div class="cards">
-      <div class="card">
-        <strong>诚实地计时</strong>
-        <span>只累计真正学习的时间，暂停区间单独记录，不作为进度或成绩。</span>
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero" style="border-top:0">
+    <div class="wrap hero-grid">
+      <div class="fade">
+        <div class="icon-row">
+          <img src="./assets/icon.png" width="64" height="64" alt="QuietStudy 图标">
+          <span class="tagline">安静地学习，诚实地记录</span>
+        </div>
+        <p class="eyebrow">
+          <span class="zh">iOS 17 · 安静的学习计时</span><span class="en">iOS 17 · A quiet study timer</span>
+        </p>
+        <h1>
+          <span class="zh">只算你真正学习的时间。</span>
+          <span class="en">A timer that counts only the time you actually study.</span>
+        </h1>
+        <p class="lede">
+          <span class="zh">选一个自然场景，然后开始。每个场景是一张静态画面加一段可循环的环境声。暂停不计时，结束即结算。没有连续打卡，没有积分，也没有排行榜。</span>
+          <span class="en">Choose a nature scene and start. Each scene pairs a still image with a looping ambient sound. Pauses are not counted, and the session is saved when you end it. No streaks, no points, no rankings.</span>
+        </p>
+        <div class="actions">
+          <a class="pill" href="https://apps.apple.com/app/id6840228892" target="_blank" rel="noopener">
+            <span class="zh">在 App Store 下载</span><span class="en">Download on the App Store</span>
+          </a>
+          <a class="pill ghost" href="#pricing">
+            <span class="zh">免费试用 3 天，之后一次买断</span><span class="en">3 days free, then once</span>
+          </a>
+        </div>
+        <p class="meta">
+          <span class="zh">iOS 17 及以上 · iPhone · 不订阅</span>
+          <span class="en">iOS 17 or later · iPhone · No subscription</span>
+        </p>
       </div>
-      <div class="card">
-        <strong>自然场景与环境声</strong>
-        <span>森林、雨、湖、篝火、书桌等场景，全部随应用打包，离线可用。</span>
-      </div>
-      <div class="card">
-        <strong>温和的统计</strong>
-        <span>今日、本周、本月与累计，以及场景、时段与单次时长分布；只保存在本机。</span>
+      <div class="phone fade d1">
+        <img src="./assets/screens/home.png" width="1320" height="2868" alt="QuietStudy 首页：场景画面与开始按钮">
       </div>
     </div>
+  </section>
 
-    <h2>场景</h2>
-    <div class="cards">
-      <div class="card"><strong>Forest 森林</strong><span>Among the trees. 在树林里。</span></div>
-      <div class="card"><strong>Moss 苔藓</strong><span>Dew on the stones. 石上凝露。</span></div>
-      <div class="card"><strong>Fern 蕨</strong><span>Rain on the fern. 雨落蕨叶。</span></div>
-      <div class="card"><strong>Stream 溪流</strong><span>Water over stones. 水流过石头。</span></div>
-      <div class="card"><strong>Garden 水庭</strong><span>Bamboo and water. 竹与水。</span></div>
-      <div class="card"><strong>Bamboo 竹</strong><span>Rain through bamboo. 雨过竹林。</span></div>
-      <div class="card"><strong>Lake 湖</strong><span>Still water. 湖面很静。</span></div>
-      <div class="card"><strong>Fjord 峡湾</strong><span>Mist on the water. 雾起水面。</span></div>
-      <div class="card"><strong>Rain 雨</strong><span>Rain on the leaves. 雨落叶片。</span></div>
-      <div class="card"><strong>Fire 篝火</strong><span>A quiet fire. 一炉安静的火。</span></div>
-      <div class="card"><strong>Desk 书桌</strong><span>A page by the window. 窗边的一页书。</span></div>
+  <!-- 三件事 -->
+  <section>
+    <div class="wrap section">
+      <p class="kicker"><span class="zh">只做三件事</span><span class="en">Three things</span></p>
+      <h2>
+        <span class="zh">更少，但都做到底</span>
+        <span class="en">Less, but finished</span>
+      </h2>
+      <p>
+        <span class="zh">首页只有一张场景画面和一个开始。统计与设置在需要时再打开，不抢走注意力。</span>
+        <span class="en">The home screen holds one scene and one Start. Statistics and settings stay one level down.</span>
+      </p>
+
+      <div class="three">
+        <article>
+          <div class="num">01</div>
+          <h3><span class="zh">诚实地计时</span><span class="en">Honest timing</span></h3>
+          <p>
+            <span class="zh">只累计真正学习的时间。暂停区间单独记录，不计入净时长；不足 1 分钟不落库，到 8 小时自动结束并标记封顶。</span>
+            <span class="en">Only real study time is counted. Pauses are tracked separately and never added. Sessions under a minute are discarded, and eight hours caps a session.</span>
+          </p>
+        </article>
+        <article>
+          <div class="num">02</div>
+          <h3><span class="zh">自然场景与环境声</span><span class="en">Scenes and ambient sound</span></h3>
+          <p>
+            <span class="zh">十二个场景，每个由一张静态画面与一段可循环的环境声组成。全部随应用打包，飞行模式也能用。</span>
+            <span class="en">Twelve scenes, each a still image with a looping ambient sound. Everything ships inside the app and works in airplane mode.</span>
+          </p>
+        </article>
+        <article>
+          <div class="num">03</div>
+          <h3><span class="zh">温和的统计</span><span class="en">Gentle statistics</span></h3>
+          <p>
+            <span class="zh">今日、本周、本月与累计，以及场景、时段与单次时长分布。只是你如何学习的记录，不是进度考核。</span>
+            <span class="en">Today, this week, this month and all time, plus scene, time of day and session length. A record of how you study, not a score.</span>
+          </p>
+        </article>
+      </div>
     </div>
+  </section>
 
-    <h2>界面</h2>
-    <div class="gallery">
-      <figure>
-        <img src="./assets/screens/01-home.png" width="1320" height="2868" alt="QuietStudy 首页：自然场景与 Start 按钮">
-        <figcaption>首页：选一个场景，准备好后开始</figcaption>
-      </figure>
-      <figure>
-        <img src="./assets/screens/02-statistics.png" width="1320" height="2868" alt="QuietStudy 统计概览：今日、本周、本月与场景分布">
-        <figcaption>统计：今天的净学习时间与场景分布</figcaption>
-      </figure>
+  <!-- 场景 -->
+  <section>
+    <div class="wrap section split">
+      <div class="shot">
+        <img src="./assets/screens/playing.png" width="1320" height="2868" alt="QuietStudy 计时页：场景画面与净学习时间" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <p class="kicker"><span class="zh">场景</span><span class="en">Scenes</span></p>
+        <h2>
+          <span class="zh">十二个场景，全在包里</span>
+          <span class="en">Twelve scenes, all bundled</span>
+        </h2>
+        <p>
+          <span class="zh">左右滑动切换场景，长按后上下拖动调音量，不用离开画面。不依赖网络，也不调用第三方服务。</span>
+          <span class="en">Swipe to change scenes, press and drag to adjust volume without leaving the screen. No network, no third-party service.</span>
+        </p>
+        <div class="scenes">
+          <div class="scene"><span class="idx">01</span><span class="name zh">森林</span><span class="en-name">Forest</span></div>
+          <div class="scene"><span class="idx">02</span><span class="name zh">苔藓</span><span class="en-name">Moss</span></div>
+          <div class="scene"><span class="idx">03</span><span class="name zh">蕨</span><span class="en-name">Fern</span></div>
+          <div class="scene"><span class="idx">04</span><span class="name zh">溪流</span><span class="en-name">Stream</span></div>
+          <div class="scene"><span class="idx">05</span><span class="name zh">水庭</span><span class="en-name">Garden</span></div>
+          <div class="scene"><span class="idx">06</span><span class="name zh">竹林</span><span class="en-name">Bamboo</span></div>
+          <div class="scene"><span class="idx">07</span><span class="name zh">湖</span><span class="en-name">Lake</span></div>
+          <div class="scene"><span class="idx">08</span><span class="name zh">峡湾</span><span class="en-name">Fjord</span></div>
+          <div class="scene"><span class="idx">09</span><span class="name zh">海岸</span><span class="en-name">Shore</span></div>
+          <div class="scene"><span class="idx">10</span><span class="name zh">雨</span><span class="en-name">Rain</span></div>
+          <div class="scene"><span class="idx">11</span><span class="name zh">篝火</span><span class="en-name">Fire</span></div>
+          <div class="scene"><span class="idx">12</span><span class="name zh">书桌</span><span class="en-name">Desk</span></div>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <h2>隐私</h2>
-    <p>无需账号，不收集数据，不发起网络请求，不接入第三方 SDK。学习记录与偏好只保存在本机。详见 <a href="./privacy.html">隐私政策</a>。</p>
+  <!-- 统计 -->
+  <section>
+    <div class="wrap section split reverse">
+      <div>
+        <p class="kicker"><span class="zh">统计</span><span class="en">Statistics</span></p>
+        <h2>
+          <span class="zh">记录，不是考核</span>
+          <span class="en">A record, not a score</span>
+        </h2>
+        <p>
+          <span class="zh">今日、本周、本月与累计，一眼看完。再看场景分布、一天里的时段分布，以及每次会话的净时长。</span>
+          <span class="en">Today, this week, this month and all time at a glance. Then scene usage, time of day, and the net length of every session.</span>
+        </p>
+        <p>
+          <span class="zh">没有成功率，没有目标条，也没有和别人的比较。记录只说明你什么时候坐下来学习过。</span>
+          <span class="en">No success rate, no goal bars, no comparison with anyone else. The record only shows when you sat down to study.</span>
+        </p>
+      </div>
+      <div class="shot">
+        <img src="./assets/screens/statistics.png" width="1320" height="2868" alt="QuietStudy 统计概览：今日、本周、本月与场景分布" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
 
-    <footer>
-      <p>QuietStudy · <a href="./support.html">使用支持 / Support</a> · <a href="./privacy.html">隐私政策 / Privacy</a></p>
-    </footer>
-  </main>
+  <!-- 价格 -->
+  <section id="pricing">
+    <div class="wrap section">
+      <p class="kicker"><span class="zh">价格</span><span class="en">Price</span></p>
+      <h2><span class="zh">免费试用 3 天，之后一次买断</span><span class="en">Three days free, then pay once</span></h2>
+      <div class="price-grid">
+        <div class="price-box">
+          <p class="meta"><span class="zh">前 3 天</span><span class="en">First three days</span></p>
+          <p class="amount">US$0</p>
+          <p><span class="zh">全部功能开放：所有场景、计时、统计与设置。不扣费，不需要绑定支付方式。</span><span class="en">Everything open: every scene, the timer, statistics and settings. No charge, no payment method needed.</span></p>
+        </div>
+        <div class="price-box">
+          <p class="meta"><span class="zh">之后</span><span class="en">Then</span></p>
+          <p class="amount">US$1.99</p>
+          <p><span class="zh">一次买断，永久解锁全部场景。价格以 App Store 本地显示为准。</span><span class="en">One-time purchase, every scene unlocked for good. Local price shown on the App Store.</span></p>
+          <ul>
+            <li><span class="zh">试用结束后，森林场景与计时继续免费</span><span class="en">After the trial, Forest and the timer stay free</span></li>
+            <li><span class="zh">不订阅，不自动续费</span><span class="en">No subscription, no auto-renewal</span></li>
+            <li><span class="zh">换设备可用「恢复购买」</span><span class="en">Restore Purchases on a new device</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="meta" style="margin-top:24px">
+        <span class="zh">试用由应用在本机记录，每台设备一次；抹机或换设备会重新开始。</span>
+        <span class="en">The trial is recorded on this device, once per device; erasing it or moving to a new device starts a new trial.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 图集 -->
+  <section>
+    <div class="wrap section">
+      <p class="kicker"><span class="zh">界面</span><span class="en">Screens</span></p>
+      <h2><span class="zh">来自真实构建</span><span class="en">From the real build</span></h2>
+      <div class="gallery">
+        <figure>
+          <img src="./assets/screens/playing.png" alt="计时页" loading="lazy" decoding="async">
+          <figcaption><span class="zh">计时中：只看净学习时间</span><span class="en">Timing: net study time only</span></figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/screens/paused.png" alt="暂停页" loading="lazy" decoding="async">
+          <figcaption><span class="zh">暂停：暂停不计入</span><span class="en">Paused: not counted</span></figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/screens/settings.png" alt="设置页" loading="lazy" decoding="async">
+          <figcaption><span class="zh">设置：场景、声音与数据</span><span class="en">Settings: scenes, sound, data</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 隐私 -->
+  <section>
+    <div class="wrap section split reverse">
+      <div>
+        <p class="kicker"><span class="zh">隐私</span><span class="en">Privacy</span></p>
+        <h2><span class="zh">不收集，也不需要账号</span><span class="en">No data, no account</span></h2>
+        <p>
+          <span class="zh">没有登录，没有统计 SDK，没有广告 SDK，核心功能不发起网络请求。学习记录与偏好只存在这台设备上。购买与恢复由 Apple 处理，应用不接触你的支付信息。</span>
+          <span class="en">No sign-in, no analytics SDK, no ad SDK, and core features make no network requests. Your records and preferences stay on this device. Purchases are handled by Apple; the app never sees your payment details.</span>
+        </p>
+      </div>
+      <div>
+        <details>
+          <summary><span class="zh">暂停的时间怎么算</span><span class="en">How pauses are counted</span></summary>
+          <p><span class="zh">轻点画面暂停，再轻点继续。暂停区间单独记录，不计入净学习时间；结束时只结算真正学习的那部分。</span>
+          <span class="en">Tap the screen to pause and tap again to continue. Pauses are recorded separately and never added to net study time; ending a session saves only the time you studied.</span></p>
+        </details>
+        <details>
+          <summary><span class="zh">试用结束后还能用吗</span><span class="en">What happens after the trial</span></summary>
+          <p><span class="zh">可以。森林场景、计时、统计与设置继续免费；点击其余场景的开始会出现付费墙，一次买断后永久解锁全部场景。</span>
+          <span class="en">Yes. The Forest scene, the timer, statistics and settings stay free. Tapping Start on another scene shows the paywall; one purchase unlocks every scene for good.</span></p>
+        </details>
+        <details>
+          <summary><span class="zh">重装 App 后试用怎么算</span><span class="en">Reinstalling and the trial</span></summary>
+          <p><span class="zh">试用起点保存在本机钥匙串，重装通常仍会保留；抹机或换设备会重新开始。已购买的用户在付费墙或设置页点「恢复购买」，用同一个 Apple ID 即可恢复。</span>
+          <span class="en">The trial start is kept in the local keychain and usually survives reinstalling; erasing the device or moving to a new one starts it again. If you already purchased, tap Restore Purchases on the paywall or in Settings.</span></p>
+        </details>
+        <details>
+          <summary><span class="zh">需要联网吗</span><span class="en">Does it need a network</span></summary>
+          <p><span class="zh">不需要。画面、环境声和全部功能都随应用打包，飞行模式下可以完整使用。</span>
+          <span class="en">No. Images, ambient sound and every feature ship inside the app and work completely in airplane mode.</span></p>
+        </details>
+        <details>
+          <summary><span class="zh">支持哪些设备</span><span class="en">Which devices are supported</span></summary>
+          <p><span class="zh">iOS 17 及以上 iPhone。锁屏实时活动为只读展示，可以拒绝，不影响计时。</span>
+          <span class="en">iPhone on iOS 17 or later. The Lock Screen Live Activity is read-only and optional; declining it does not affect timing.</span></p>
+        </details>
+        <details>
+          <summary><span class="zh">有安卓版吗</span><span class="en">Is there an Android version</span></summary>
+          <p><span class="zh">目前只有 iOS。</span>
+          <span class="en">iOS only for now.</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="wordmark" style="margin:0 0 8px">quietstudy</div>
+      <div><span class="zh">安静学习 · 安静的学习计时</span><span class="en">A quiet study timer</span></div>
+      <div style="margin-top:6px"><span class="rule">安静地学习，诚实地记录。</span></div>
+    </div>
+    <div class="foot-links">
+      <a href="https://apps.apple.com/app/id6840228892" target="_blank" rel="noopener">App Store</a>
+      <a href="https://keepallsimple.github.io/pubsites/quietstudy/support.html">支持 / Support</a>
+      <a href="https://keepallsimple.github.io/pubsites/quietstudy/privacy.html">隐私 / Privacy</a>
+      <a href="mailto:truebraveheart@gmail.com">truebraveheart@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:32px">© 2026 QuietStudy · <span class="zh">iOS 17 及以上</span><span class="en">iOS 17 or later</span></div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var button = document.getElementById('langToggle');
+
+    // App Store Connect → App Analytics → Acquisition → Campaign Links 的 Provider ID。
+    // 填入后，页面上的 App Store 按钮会自动带上 pt / ct / mt 参数。
+    var PROVIDER_ID = '85689807';
+    var APP_ID = '6840228892';
+
+    function updateStoreLinks(lang) {
+      var links = document.querySelectorAll('a[href^="https://apps.apple.com/"]');
+      if (!PROVIDER_ID) return;
+      var ct = 'landing_' + (lang === 'en' ? 'en' : 'zh');
+      var href = 'https://apps.apple.com/app/apple-store/id' + APP_ID
+        + '?pt=' + encodeURIComponent(PROVIDER_ID)
+        + '&ct=' + ct
+        + '&mt=8';
+      for (var i = 0; i < links.length; i++) links[i].href = href;
+    }
+
+    function apply(lang) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang === 'zh' ? 'zh-Hans' : 'en');
+      button.textContent = lang === 'zh' ? 'EN' : '中文';
+      button.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+      updateStoreLinks(lang);
+    }
+
+    button.addEventListener('click', function () {
+      apply(root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh');
+    });
+
+    apply('zh');
+  })();
+</script>
+
 </body>
 </html>
