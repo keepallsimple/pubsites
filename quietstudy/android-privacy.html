@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QuietStudy Android 隐私政策：不收集数据、不追踪，学习记录与偏好只保存在设备本地。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#17231d">
+  <title>隐私政策 · QuietStudy for Android</title>
+  <style>
+    :root{
+      --paper:#F1EEE5; --ink:#17231D; --ink2:#344638;
+      --rule:#D8D0C2; --accent:#7A6244; --card:rgba(23,35,29,.05);
+    }
+    @media (prefers-color-scheme: dark){
+      :root{--paper:#17231D; --ink:#F1EEE5; --ink2:#C8CEC1; --rule:#344638; --accent:#A58D70; --card:rgba(241,238,229,.08);}
+    }
+    *{box-sizing:border-box}
+    html{color-scheme:light dark}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 -apple-system,"Segoe UI","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:720px;margin:0 auto;padding:56px 24px 96px}
+    header{border-bottom:1px solid var(--rule);padding-bottom:24px;margin-bottom:32px}
+    .brand{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+    h1{font-size:34px;line-height:1.2;margin:0 0 10px;font-weight:500}
+    .meta{margin:0;color:var(--ink2);font-size:14px}
+    nav{margin-top:18px;display:flex;gap:18px;font-size:14px}
+    a{color:var(--accent)}
+    h2{font-size:20px;margin:34px 0 10px;font-weight:500}
+    p{margin:0 0 14px;color:var(--ink2)}
+    .lead{font-size:17px;color:var(--ink)}
+    .lang{display:inline-block;margin:0 0 8px;padding:2px 10px;border:1px solid var(--rule);border-radius:999px;font-size:12px;letter-spacing:.08em;color:var(--ink2)}
+    footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink2)}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="brand">QuietStudy</p>
+      <h1>隐私政策</h1>
+      <p class="meta">QuietStudy for Android · 生效日期：2026 年 11 月 29 日</p>
+      <nav aria-label="Language / 语言">
+        <a href="#zh">简体中文</a>
+        <a href="#en">English</a>
+      </nav>
+    </header>
+
+    <section id="zh" lang="zh-Hans">
+      <span class="lang">简体中文</span>
+      <p class="lead">QuietStudy 不要求账号，不收集或传输个人数据，也不使用广告、分析或追踪 SDK。</p>
+
+      <h2>应用在设备上保存什么</h2>
+      <p>为提供学习计时与统计，QuietStudy 会在你的设备上保存每次学习会话的开始与结束时间、净学习时长、场景、暂停区间，以及默认场景、环境声音开关与音量等偏好。这些数据存放在应用私有的 SQLite 数据库与本地偏好中，其他应用无法读取。</p>
+
+      <h2>数据如何使用与传输</h2>
+      <p>应用不把上述数据发送给开发者，不接入第三方分析、广告或追踪服务。核心功能不依赖网络，媒体资源全部打包在应用内，因此应用不申请网络权限。Android 可能根据你的系统设置把应用数据纳入设备备份，备份由系统服务与你的设置管理。</p>
+
+      <h2>系统权限</h2>
+      <p>QuietStudy 只申请播放环境声所需的最小权限：前台服务与媒体播放类型用于在锁屏后继续播放，唤醒锁用于保持音频稳定，通知权限用于显示播放控制。应用不申请相机、相册、通讯录、定位、麦克风或网络权限。</p>
+
+      <h2>删除数据</h2>
+      <p>你可以在应用内「设置 → 数据 → 清除学习记录」删除本机上的全部学习会话，偏好设置不受影响。卸载应用会移除设备上的应用数据，但系统备份中可能仍保留副本，具体由你的备份设置决定。</p>
+
+      <h2>儿童隐私</h2>
+      <p>QuietStudy 不收集任何个人信息，因此不会通过应用收集儿童个人信息。</p>
+
+      <h2>政策更新与联系</h2>
+      <p>如应用的数据处理方式发生变化，本政策会相应更新。对隐私有疑问，写信到 <strong>truebraveheart@gmail.com</strong>。</p>
+    </section>
+
+    <section id="en" lang="en">
+      <span class="lang">English</span>
+      <h2>Privacy Policy</h2>
+      <p class="lead">QuietStudy does not require an account and does not collect, transmit or track personal data. There are no ads, analytics or tracking SDKs.</p>
+
+      <h2>What stays on your device</h2>
+      <p>To provide the study timer and statistics, QuietStudy stores each session's start and end time, net study duration, scene, pause intervals, and preferences such as the default scene, environment sound and volume. This data lives in the app's private SQLite database and local preferences, which other apps cannot read.</p>
+
+      <h2>How data is used and shared</h2>
+      <p>The app does not send this data to the developer and does not include third-party analytics, advertising or tracking. Core features work without a network connection and all media is bundled inside the app, so the app does not request network access. Android may include app data in device backups according to your system settings.</p>
+
+      <h2>System permissions</h2>
+      <p>QuietStudy requests only what is needed to play ambient sound: a foreground service with the media playback type so audio can continue while the screen is off, a wake lock to keep playback stable, and notification permission to show playback controls. The app does not request Camera, Photos, Contacts, Location, Microphone or network access.</p>
+
+      <h2>Deleting data</h2>
+      <p>You can remove all study sessions on this device in Settings → Data → Clear study records; preferences stay unchanged. Uninstalling the app removes its data from the device, although system backups may keep a copy depending on your backup settings.</p>
+
+      <h2>Children's privacy</h2>
+      <p>QuietStudy does not collect personal information, so it does not collect personal information from children through the app.</p>
+
+      <h2>Changes and contact</h2>
+      <p>If the app's data practices change, this policy will be updated. For privacy questions, write to <strong>truebraveheart@gmail.com</strong>.</p>
+    </section>
+
+    <footer>
+      <p>QuietStudy · Android · 2026</p>
+    </footer>
+  </main>
+</body>
+</html>
