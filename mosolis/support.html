@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mosolis（晨苔）使用支持：闹钟不响、声音、倒计时、试用与买断、恢复购买的常见问题。">
+  <meta name="description" content="Mosolis（晨苔）使用支持：iOS 与 Android 闹钟不响、声音、倒计时、购买与恢复的常见问题。">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#526e5d">
   <title>使用支持 · Mosolis</title>
@@ -14,7 +14,7 @@
     <header>
       <p class="brand">Mosolis</p>
       <h1>使用支持</h1>
-      <p class="meta">Mosolis · 常见问题</p>
+      <p class="meta">Mosolis · 常见问题 · iOS / Android</p>
       <nav class="language-nav" aria-label="Language / 语言">
         <a href="#zh">简体中文</a>
         <a href="#en">English</a>
@@ -23,70 +23,80 @@
     </header>
 
     <section id="zh" class="language-section" lang="zh-Hans">
-      <p class="lead">大多数问题在这几行里就能解决。没找到答案，请拉到最底部联系我们。</p>
+      <p class="lead">Mosolis 同时支持 iOS 与 Android。大多数问题在这几行里就能解决；没找到答案，请拉到最底部联系我们。</p>
 
       <h2>闹钟没有响</h2>
-      <h3>先看这三个开关</h3>
-      <p>打开 iOS「设置 → 通知 → Mosolis」，确认允许通知；再进入 Mosolis 设置页确认系统闹钟权限已开启；最后检查闹钟本身的开关是否是开启状态。</p>
+      <h3>先看这几个开关</h3>
+      <p>iOS：打开「设置 → 通知 → Mosolis」允许通知，再进入 Mosolis 设置页确认闹钟权限已开启，最后检查闹钟本身的开关。</p>
+      <p>Android：先允许通知，再允许「闹钟和提醒」，然后确认闹钟开关是开启状态。部分机型还需要在系统设置里允许 Mosolis 自启动与后台活动。</p>
       <h3>App 被关掉还会响吗？</h3>
-      <p>会。每条闹钟都会注册为 iOS 系统闹钟，App 退到后台或被关闭后仍由系统负责响铃。若你在系统设置里撤销了闹钟权限，需要重新打开 App 让它重新注册。</p>
-      <h3>为什么离开告警界面后声音停了？</h3>
-      <p>这是 iOS 的行为：离开系统闹钟的告警界面会结束这次响铃。请使用界面上的「稍后提醒」或「停止」。</p>
+      <p>会。两端都会把闹钟注册为系统闹钟：iOS 交给系统闹钟，Android 交给系统闹钟并由前台服务播放声景，因此 App 退到后台或被关闭后仍会响。若撤销了闹钟权限，重新打开 App 让它重新注册即可。</p>
+      <h3>为什么响铃页没有出现？</h3>
+      <p>iOS 离开系统闹钟的告警界面会结束这次响铃，请用界面上的「稍后提醒」或「停止」。Android 需要通知权限与「全屏通知 / 锁屏显示」权限；如果只在通知栏出现，点开通知即可进入唤醒页。</p>
+      <h3>华为 / 荣耀等机型需要额外设置吗？</h3>
+      <p>建议在系统设置中允许 Mosolis 自启动、后台活动，并把电池优化设为「不限制」。这些是 ROM 的省电策略，不是 App 申请的权限；设置路径因机型而异。</p>
 
       <h2>声音与震动</h2>
       <h3>听不到唤醒声</h3>
-      <p>先确认媒体音量不是最低，并检查专注模式与静音开关。八条声景都打包在 App 内，不依赖网络，离线也能播放。</p>
+      <p>先确认媒体音量不是最低。iOS 再检查专注模式与静音开关；Android 再检查勿扰模式与静音。八条声景都打包在 App 内，不依赖网络，离线也能播放。</p>
       <h3>可以换成系统铃声或单独设置震动吗？</h3>
-      <p>iOS 不允许第三方闹钟使用系统铃声，也没有开放单独的震动接口。选择「无声音」时，是否震动由系统的声音与触感设置决定。</p>
+      <p>两端都不允许第三方闹钟直接使用系统铃声；选择「无声音」时，是否震动由系统的声音与触感设置决定。</p>
 
       <h2>倒计时</h2>
-      <p>常用的时长会显示为圆圈，点一下即开始；运行时可以加减五分钟，结束时还有几秒可以撤销。倒计时只在 App 内启动，不会写入闹钟列表。</p>
+      <p>常用的时长会显示为圆圈，点一下即开始；运行时可以加减五分钟，结束时还有几秒可以撤销。倒计时只在 App 内启动，结束后会像闹钟一样提醒，但不会写入闹钟列表。</p>
 
-      <h2>试用、买断与恢复购买</h2>
+      <h2>免费与购买（iOS / Google Play 渠道）</h2>
       <h3>七天试用包含什么？</h3>
-      <p>七天内所有外观、所有声景和所有闹钟功能都开放。到期后一次购买永久解锁，没有订阅，也不会自动续费。</p>
+      <p>iOS 与 Google Play 渠道提供七天完整试用，期间所有外观、所有声景和所有闹钟功能开放。到期后一次购买永久解锁，没有订阅，也不会自动续费。</p>
       <h3>换了设备或重装了 App</h3>
-      <p>在 Mosolis 设置页点「恢复购买」，使用购买时的同一个 Apple ID 即可恢复。试用计时保存在本机，重装后会重新计算。</p>
+      <p>iOS 用购买时的同一个 Apple ID，在 Mosolis 设置页点「恢复购买」；Google Play 用同一个 Google 账号点击「恢复购买」。试用计时保存在本机，重装后会重新计算。</p>
+      <h3>华为应用市场版本需要付费吗？</h3>
+      <p>不需要。华为应用市场版本不含内购与订阅，全部功能免费，也没有需要恢复的购买。</p>
 
       <h2>外观</h2>
-      <p>设置页提供跟随系统、深色、纯黑、浅色四档外观，以及苔绿、暖米、灰蓝三套色温。桌面小组件与实时活动跟随系统外观，不单独跟随 App 内的外观设置。</p>
+      <p>设置页提供跟随系统、深色、纯黑、浅色四档外观，以及苔绿、暖米、灰蓝三套色温。桌面小组件与 iOS 实时活动跟随系统外观，不单独跟随 App 内的外观设置。</p>
 
       <h2>联系我们</h2>
-      <p>上面都没解决，写信到 <strong>13409540@qq.com</strong>。请附上机型、系统版本、闹钟设定时间和复现步骤，这样能省一轮来回。</p>
+      <p>上面都没解决，写信到 <strong>13409540@qq.com</strong>。请附上机型、系统版本、Mosolis 版本、闹钟设定时间和复现步骤，这样能省一轮来回。</p>
     </section>
 
     <section id="en" class="language-section" lang="en">
       <h2>Support</h2>
-      <p class="lead">Most questions are answered below. If not, scroll to the contact section.</p>
+      <p class="lead">Mosolis runs on both iOS and Android. Most questions are answered below; if not, scroll to the contact section.</p>
 
       <h2>The alarm did not ring</h2>
-      <h3>Check these three switches</h3>
-      <p>Open iOS Settings → Notifications → Mosolis and allow notifications. Then open Mosolis Settings and make sure alarm permission is on. Finally confirm the alarm's own switch is enabled.</p>
+      <h3>Check these switches</h3>
+      <p>iOS: open Settings → Notifications → Mosolis and allow notifications, then open Mosolis Settings and make sure alarm permission is on, and finally confirm the alarm's own switch.</p>
+      <p>Android: allow notifications, then allow Alarms &amp; reminders, then confirm the alarm's own switch. Some devices also need auto-start and background activity enabled for Mosolis in system settings.</p>
       <h3>Will it ring if the app is closed?</h3>
-      <p>Yes. Each alarm is registered as a system alarm with iOS, so it rings even after the app is closed. If you revoke alarm permission in system settings, open the app again so alarms can be registered.</p>
-      <h3>Why did the sound stop after leaving the alert screen?</h3>
-      <p>That is how iOS behaves: leaving the system alarm alert ends that ring. Use Snooze or Stop on the alert screen.</p>
+      <p>Yes. Both platforms register alarms with the system: iOS with the system alarm, Android with the system alarm while a foreground service plays the sound. Alarms still ring after the app is closed. If you revoke alarm permission, open the app again so alarms can be registered.</p>
+      <h3>Why did the wake screen not appear?</h3>
+      <p>On iOS, leaving the system alarm alert ends that ring; use Snooze or Stop on the alert screen. On Android, notification permission and full-screen / lock-screen notification settings are required; if the alarm only appears in the notification shade, tap the notification to open the wake screen.</p>
+      <h3>Do HUAWEI / HONOR devices need extra settings?</h3>
+      <p>We recommend allowing auto-start and background activity for Mosolis, and setting battery optimisation to unrestricted. These are ROM power-saving policies, not app permissions; the path varies by device.</p>
 
       <h2>Sound and vibration</h2>
       <h3>I cannot hear the wake sound</h3>
-      <p>Check that media volume is up and that Focus or the silent switch is not blocking sound. All eight nature scenes are bundled in the app and play offline.</p>
+      <p>Check that media volume is up. On iOS also check Focus and the silent switch; on Android also check Do Not Disturb and silent mode. All eight nature scenes are bundled in the app and play offline.</p>
       <h3>Can I use a system ringtone or set vibration separately?</h3>
-      <p>iOS does not allow third-party alarm apps to use system ringtones, and it exposes no separate vibration API. With No sound selected, vibration follows your system Sound & Haptics settings.</p>
+      <p>Neither platform allows third-party alarm apps to use system ringtones. With No sound selected, vibration follows your system Sound &amp; Haptics settings.</p>
 
       <h2>Countdown</h2>
-      <p>Saved durations appear as circles and start with one tap. You can add or remove five minutes while running and undo for a few seconds after ending. Countdowns start inside the app and are never added to your alarm list.</p>
+      <p>Saved durations appear as circles and start with one tap. You can add or remove five minutes while running and undo for a few seconds after ending. Countdowns start inside the app, alert you when they end, and are never added to your alarm list.</p>
 
-      <h2>Trial, purchase and restore</h2>
+      <h2>Free access and purchases (iOS / Google Play)</h2>
       <h3>What is included in the seven-day trial?</h3>
-      <p>Every appearance, every nature scene and every alarm feature is open for seven days. After that, a one-time purchase unlocks Mosolis for good. There is no subscription and no auto-renewal.</p>
+      <p>The iOS and Google Play builds include a seven-day full trial: every appearance, every nature scene and every alarm feature. After that, a one-time purchase unlocks Mosolis for good. There is no subscription and no auto-renewal.</p>
       <h3>I changed devices or reinstalled the app</h3>
-      <p>Tap Restore Purchases in Mosolis Settings while signed in with the same Apple ID. The trial timer is stored on the device and starts again after reinstalling.</p>
+      <p>On iOS, tap Restore Purchases in Mosolis Settings while signed in with the same Apple ID. On Google Play, use the same Google account and tap Restore Purchases. The trial timer is stored on the device and starts again after reinstalling.</p>
+      <h3>Does the HUAWEI AppGallery build cost anything?</h3>
+      <p>No. The AppGallery build has no in-app purchases or subscriptions; all features are free and there is nothing to restore.</p>
 
       <h2>Appearance</h2>
-      <p>Settings offers System, Dark, Pure black and Light appearance, with three colour temperatures: moss, warm sand and mist. The Home Screen widget and Live Activity follow the system appearance rather than the in-app setting.</p>
+      <p>Settings offers System, Dark, Pure black and Light appearance, with three colour temperatures: moss, warm sand and mist. Home-screen widgets, and the iOS Live Activity, follow the system appearance rather than the in-app setting.</p>
 
       <h2>Contact</h2>
-      <p>If the above does not help, write to <strong>13409540@qq.com</strong>. Include your device model, OS version, the alarm time you set and the steps that reproduce the issue.</p>
+      <p>If the above does not help, write to <strong>13409540@qq.com</strong>. Include your device model, OS version, Mosolis version, the alarm time you set and the steps that reproduce the issue.</p>
     </section>
 
     <footer>
