@@ -6,3 +6,4 @@ Static, self-contained product sites. Each product lives in its own directory an
 - `pusamon/` — PUSAMON home, privacy, and support pages.
 - `mosolis/` — Mosolis home, privacy, and support pages.
 - `quietstudy/` — QuietStudy home, privacy, and support pages.
+- `snowcrush/` — SnowCrush home, privacy, and support pages.
